@@ -1,0 +1,8 @@
+﻿data/
+outputs/cache/
+*.npy
+*.npz
+__pycache__/
+*.pyc
+.DS_Store
+cache/

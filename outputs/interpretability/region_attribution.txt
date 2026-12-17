@@ -1,0 +1,2 @@
+high_risk_MI: ecg_id 12841, class IMI, P wave 10%, QRS 18%, ST segment 25%, T wave 23%, other 24%
+uncertain_referred: ecg_id 685, class AMI, P wave 22%, QRS 16%, ST segment 17%, T wave 21%, other 25%

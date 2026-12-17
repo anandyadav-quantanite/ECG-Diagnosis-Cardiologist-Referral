@@ -1,0 +1,11 @@
+# NOTE (NVIDIA GPU): on Windows/Linux a plain `pip install torch` may give a CPU-only build.
+# For CUDA install torch first, e.g.:  pip install torch --index-url https://download.pytorch.org/whl/cu128
+# then:  pip install -r requirements.txt   (the CPU path also works, just slower - see README)
+torch>=2.0
+wfdb>=4.1
+pandas>=2.0
+numpy>=1.24
+scikit-learn>=1.3
+scipy>=1.10
+matplotlib>=3.7
+tqdm>=4.65
