@@ -11,6 +11,38 @@ A single PyTorch model (1D ResNet + Squeeze-and-Excitation + MC-Dropout) that
 Only PTB-XL is used. Splits: train = `strat_fold` 1-8, validation / calibration / threshold tuning = fold 9,
 final test = fold 10 (only touched by `evaluate.py` and `interpretability.py`).
 
+> ## Full results: [`outputs/REPORT.md`](outputs/REPORT.md)
+> Serious-condition definitions and clinical justification, training, calibration, per-lead results, baseline
+> comparison and Grad-CAM plots in one document. Per-sampling-rate rows: [`outputs/evaluation/results_summary.md`](outputs/evaluation/results_summary.md).
+
+### Fold-10 summary (pooled over 100 Hz and 500 Hz, 2 158 test records)
+
+| Leads | Macro AUROC | ECE | Referral rate % | Missed serious % | Missed MI % | MI cases referred % | Cap clamp used |
+|---|---|---|---|---|---|---|---|
+| 12 | 0.906 | 0.007 | 18.4 | 24.2 | 14.9 | 52.3 | no |
+| 6 | 0.886 | 0.007 | 19.6 | 24.3 | 15.5 | 51.3 | yes (500 Hz) |
+| 4 | 0.906 | 0.007 | 18.3 | 24.8 | 14.8 | 52.7 | no |
+| 3 | 0.902 | 0.007 | 18.7 | 24.2 | 14.8 | 52.8 | no |
+| 2 | 0.878 | 0.007 | 19.9 | 23.2 | 15.6 | 51.0 | yes (500 Hz) |
+
+Referral rate is <= 20 % in every configuration and at both sampling rates (max 19.97 %). "Missed" = share of the
+*cleared* (not referred) cases that truly have a serious condition / MI; serious conditions are 37 % of the test fold
+(MI 25 %), and random referral at the same budget would miss 36.7 % / 25.5 %. ECE is computed over all sample x class
+pairs, so it is dominated by confident negatives (see the reliability diagrams).
+"Cap clamp used" = the fixed fold-9 threshold alone would have exceeded 20 % on that row, so the top-20 % cap applied.
+
+| Calibration (fold 9, before / after temperature scaling) | Risk-coverage (fold 10) |
+|---|---|
+| ![reliability diagrams](outputs/calibration/reliability_before_after.png) | ![risk coverage](outputs/evaluation/risk_coverage.png) |
+
+| Grad-CAM: high-risk MI prediction | Grad-CAM: uncertain case referred to a cardiologist |
+|---|---|
+| ![Grad-CAM MI](outputs/interpretability/gradcam_high_risk_MI.png) | ![Grad-CAM uncertain](outputs/interpretability/gradcam_uncertain_referred.png) |
+
+![training curves](outputs/training_curves.png)
+
+These numbers are from the committed run in `outputs/`; re-running the pipeline will reproduce them closely, not bit-exactly.
+
 ## Setup
 
 ```powershell
